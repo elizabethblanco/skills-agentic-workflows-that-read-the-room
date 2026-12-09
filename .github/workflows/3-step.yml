@@ -123,7 +123,7 @@ jobs:
               exit 0
             fi
           done < <(gh pr list --state open --base main --limit 100 --json number,createdAt --jq '.[] | [.number, .createdAt] | @tsv')
-          echo "No open pull request updates site/content/github-info.md"
+          echo "::error::No open pull request updates site/content/github-info.md. Check the updater run's safe output logs for PR creation errors. If GitHub Actions cannot create pull requests, enable 'Allow GitHub Actions to create and approve pull requests' under Settings > Actions > General, or ask a repository administrator."
           exit 1
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -159,7 +159,7 @@ jobs:
                 passed: ${{ steps.check-copilot-secret.outcome == 'success' }}
               - description: "Checked that the workflow allows network access to the Awesome Copilot source"
                 passed: ${{ steps.check-awesome-copilot-network.outcome == 'success' }}
-              - description: "Checked that an open generated pull request updates site/content/github-info.md"
+              - description: "Checked that an open generated pull request updates site/content/github-info.md (if missing, inspect the updater run's safe output logs and repository Actions PR permissions)"
                 passed: ${{ steps.find-generated-pr.outcome == 'success' }}
               - description: "Checked that the generated pull request includes source context"
                 passed: ${{ steps.check-pr-sources.outcome == 'success' }}
