@@ -85,6 +85,8 @@ The workflow uses `safe-outputs: create-pull-request`, so the agent can draft we
 - If the workflow fails before the agent starts, confirm `COPILOT_GITHUB_TOKEN` is configured as an Actions secret.
 - If compilation fails, make sure `.github/workflows/update-github-info.md` includes `safe-outputs`, `create-pull-request`, `workflow_dispatch`, and a `network` allowlist for the GitHub Blog and Awesome Copilot sources.
 - If no pull request appears, open the failed workflow run from the **Actions** tab and review the logs.
+- A successful updater run can still fail to create a pull request and create a fallback issue instead. Check the updater run's **safe_outputs** job for a PR creation error. If it says GitHub Actions is not permitted to create or approve pull requests, enable **Allow GitHub Actions to create and approve pull requests** under **Settings** > **Actions** > **General** > **Workflow permissions**, or ask a repository administrator. Organization policy may prevent changing this setting.
+- After correcting the permission, run the updater again and leave the generated pull request open. If you instead open the existing generated branch as a pull request manually, run **Step 3** from the Actions tab with **Run workflow** to recheck it.
 - If the pull request opens as a draft, that is expected. Mona should review generated website changes before they merge.
 
 </details>
